@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Servicios - Servitransito J.R</title>
+  <style>
+    /* ==================== ROOT & GENERAL ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1929 0%, #1a365d 50%, #0f2642 100%);
+      color: #e2e8f0;
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      padding: 60px 20px 30px;
+      text-align: center;
+      border-bottom: 2px solid rgba(6, 182, 212, 0.15);
+      background: linear-gradient(180deg, rgba(15, 35, 65, 0.6) 0%, transparent 100%);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-content h1 {
+      font-size: clamp(32px, 8vw, 56px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      text-shadow: 0 0 40px rgba(6, 182, 212, 0.4);
+      letter-spacing: -1px;
+      animation: fadeInDown 0.6s ease-out;
+    }
+
+    .header-content h2 {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 400;
+      color: #cbd5e1;
+      letter-spacing: 2px;
+      animation: fadeInUp 0.6s ease-out 0.2s both;
+      margin-bottom: 30px;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==================== SEARCH BAR ==================== */
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 20px;
+      animation: fadeInUp 0.6s ease-out 0.3s both;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: #06b6d4;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 16px 20px 16px 56px;
+      background: rgba(15, 35, 65, 0.5);
+      border: 2px solid rgba(6, 182, 212, 0.25);
+      border-radius: 16px;
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+    }
+
+    #searchInput::placeholder {
+      color: #64748b;
+    }
+
+    #searchInput:focus {
+      border-color: rgba(6, 182, 212, 0.6);
+      background: rgba(15, 35, 65, 0.7);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1), 0 8px 24px rgba(6, 182, 212, 0.15);
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==================== CARDS ==================== */
+    .card {
+      background: rgba(15, 35, 65, 0.5);
+      border: 1.5px solid rgba(6, 182, 212, 0.25);
+      border-radius: 20px;
+      padding: 0;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.2), 0 0 0 1px rgba(6, 182, 212, 0.1);
+      transform: translateY(-6px);
+      background: rgba(15, 35, 65, 0.7);
+    }
+
+    .card-primary {
+      grid-column: 1 / -1;
+      border-color: rgba(249, 115, 22, 0.4);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, rgba(15, 35, 65, 0.5) 100%);
+    }
+
+    .card-primary:hover {
+      border-color: rgba(249, 115, 22, 0.7);
+      box-shadow: 0 12px 40px rgba(249, 115, 22, 0.25), 0 0 0 1px rgba(249, 115, 22, 0.1);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    /* ==================== CARD HEADER ==================== */
+    .card-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1.5px solid rgba(6, 182, 212, 0.15);
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.08) 0%, transparent 100%);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #06b6d4;
+      margin: 0;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-primary .card-title {
+      color: #f97316;
+      font-size: 22px;
+    }
+
+    /* ==================== CARD CONTENT ==================== */
+    .card-content {
+      padding: 24px 28px 28px;
+      flex-grow: 1;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* ==================== SERVICE ITEMS ==================== */
+    .servicio-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .servicio-item:last-child {
+      border-bottom: none;
+    }
+
+    .servicio-item:hover {
+      background: rgba(6, 182, 212, 0.08);
+      padding-left: 12px;
+      padding-right: 12px;
+      border-radius: 8px;
+    }
+
+    .servicio-item span:first-child {
+      flex-grow: 1;
+      font-size: 15px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .servicio-item strong {
+      color: #06b6d4;
+      font-weight: 700;
+    }
+
+    .servicio-item-simple {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: rgba(6, 182, 212, 0.05);
+      border: 1.5px solid rgba(6, 182, 212, 0.15);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 16px;
+    }
+
+    .servicio-item-simple:last-child {
+      margin-bottom: 0;
+    }
+
+    .servicio-item-simple:hover {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: translateX(6px);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.15);
+    }
+
+    .traspaso-label,
+    .certificado-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      flex-grow: 1;
+    }
+
+    /* ==================== PRICES ==================== */
+    .precio {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .precio-a {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+    }
+
+    .precio-b {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
+    }
+
+    .precio-c {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2);
+    }
+
+    .precio-traspaso {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1));
+      color: #f472b6;
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.2);
+    }
+
+    .precio-cert {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
+    }
+
+    .precio-ref {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.1));
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+      padding: 8px 12px;
+      font-size: 15px;
+    }
+
+    .precio-soat {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(249, 115, 22, 0.15));
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* ==================== REFRENDACIONES GRID ==================== */
+    .refrendaciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+    }
+
+    .refrendacion-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0.03) 100%);
+      border: 1.5px solid rgba(6, 182, 212, 0.25);
+      border-radius: 14px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 10px;
+      cursor: pointer;
+      min-height: 110px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .refrendacion-item:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.08) 100%);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.2);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .refrendacion-code {
+      font-weight: 800;
+      font-size: 22px;
+      color: #06b6d4;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+    }
+
+    /* ==================== SOAT GRID ==================== */
+    .soat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .soat-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(249, 115, 22, 0.03) 100%);
+      border: 1.5px solid rgba(249, 115, 22, 0.25);
+      border-radius: 14px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 12px;
+      cursor: pointer;
+      min-height: 110px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .soat-item:hover {
+      border-color: rgba(249, 115, 22, 0.6);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.08) 100%);
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.2);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .soat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.4;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ==================== LINKS GRID ==================== */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin: 0;
+    }
+
+    .link-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px 18px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0.03) 100%);
+      border: 2px solid rgba(6, 182, 212, 0.3);
+      border-radius: 16px;
+      text-decoration: none;
+      color: #06b6d4;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      min-height: 120px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .link-button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .link-button:hover::before {
+      left: 100%;
+    }
+
+    .link-button:hover {
+      border-color: rgba(6, 182, 212, 0.7);
+      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+      transform: translateY(-8px) scale(1.03);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.08) 100%);
+      color: #ffffff;
+    }
+
+    .link-button:active {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .link-icon {
+      font-size: 32px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(6, 182, 212, 0.3));
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .link-button:hover .link-icon {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    .link-text {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .link-runt {
+      border-color: rgba(6, 182, 212, 0.35);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(6, 182, 212, 0.04) 100%);
+    }
+
+    .link-runt:hover {
+      border-color: rgba(6, 182, 212, 0.8);
+      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.35);
+    }
+
+    .link-sim {
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #22c55e;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.04) 100%);
+    }
+
+    .link-sim:hover {
+      border-color: rgba(34, 197, 94, 0.8);
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.3);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.08) 100%);
+      color: #ffffff;
+    }
+
+    .link-simit {
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #a855f7;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0.04) 100%);
+    }
+
+    .link-simit:hover {
+      border-color: rgba(168, 85, 247, 0.8);
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.3);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(168, 85, 247, 0.08) 100%);
+      color: #ffffff;
+    }
+
+    .link-ministerio {
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #f97316;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(249, 115, 22, 0.04) 100%);
+    }
+
+    .link-ministerio:hover {
+      border-color: rgba(249, 115, 22, 0.8);
+      box-shadow: 0 12px 32px rgba(249, 115, 22, 0.3);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.08) 100%);
+      color: #ffffff;
+    }
+
+    /* ==================== CATEGORIES ==================== */
+    .service-category {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid rgba(6, 182, 212, 0.12);
+    }
+
+    .service-category:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .category-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .category-a {
+      color: #60a5fa !important;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), transparent);
+      border-left: 4px solid #3b82f6;
+    }
+
+    .category-b {
+      color: #4ade80 !important;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.15), transparent);
+      border-left: 4px solid #22c55e;
+    }
+
+    .category-c {
+      color: #c084fc !important;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.15), transparent);
+      border-left: 4px solid #a855f7;
+    }
+
+    .servicios-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ==================== FLOATING CALCULATOR BUTTON ==================== */
+    .calc-float-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      border: none;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-float-btn:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.5);
+    }
+
+    .calc-float-btn:active {
+      transform: scale(1.05);
+    }
+
+    /* ==================== CALCULATOR MODAL ==================== */
+    .calc-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .calc-modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .calculator {
+      background: rgba(15, 35, 65, 0.95);
+      border: 2px solid rgba(6, 182, 212, 0.4);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .calc-header h3 {
+      color: #06b6d4;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .calc-close {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .calc-close:hover {
+      background: rgba(239, 68, 68, 0.3);
+      transform: scale(1.1);
+    }
+
+    .calc-display {
+      background: rgba(6, 182, 212, 0.1);
+      border: 2px solid rgba(6, 182, 212, 0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      text-align: right;
+      font-size: 24px;
+      font-weight: 700;
+      color: #06b6d4;
+      min-height: 70px;
+      max-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(6, 182, 212, 0.3) transparent;
+    }
+
+    .calc-display::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .calc-display::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .calc-display::-webkit-scrollbar-thumb {
+      background: rgba(6, 182, 212, 0.3);
+      border-radius: 2px;
+    }
+
+    .calc-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .calc-btn {
+      background: rgba(6, 182, 212, 0.1);
+      border: 1.5px solid rgba(6, 182, 212, 0.3);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .calc-btn:hover {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: rgba(6, 182, 212, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .calc-btn.operator {
+      background: rgba(249, 115, 22, 0.15);
+      border-color: rgba(249, 115, 22, 0.4);
+      color: #fb923c;
+    }
+
+    .calc-btn.operator:hover {
+      background: rgba(249, 115, 22, 0.25);
+      border-color: rgba(249, 115, 22, 0.6);
+    }
+
+    .calc-btn.equals {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      border-color: rgba(6, 182, 212, 0.6);
+      color: #ffffff;
+    }
+
+    .calc-btn.equals:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3);
+    }
+
+    .calc-btn.clear {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .calc-btn.clear:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 30px auto;
+        padding: 0 16px;
+      }
+
+      .card-primary {
+        grid-column: 1;
+      }
+
+      header {
+        padding: 50px 16px 30px;
+      }
+
+      .search-container {
+        padding: 0 16px;
+      }
+
+      #searchInput {
+        padding: 14px 18px 14px 52px;
+        font-size: 15px;
+      }
+
+      .search-icon {
+        left: 18px;
+        font-size: 18px;
+      }
+
+      .card-header {
+        padding: 22px 22px 16px;
+      }
+
+      .card-content {
+        padding: 20px 22px 24px;
+      }
+
+      .servicio-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .precio {
+        align-self: flex-end;
+      }
+
+      .links-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .link-button {
+        padding: 20px 14px;
+        min-height: 110px;
+      }
+
+      .link-icon {
+        font-size: 28px;
+      }
+
+      .link-text {
+        font-size: 13px;
+      }
+
+      .refrendaciones-grid {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 12px;
+      }
+
+      .soat-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+      }
+
+      .servicio-item-simple {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .calc-float-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 26px;
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .calculator {
+        max-width: 320px;
+      }
+
+      .calc-display {
+        font-size: 28px;
+        padding: 16px;
+      }
+
+      .calc-btn {
+        padding: 16px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 12px;
+        margin: 30px auto;
+      }
+
+      header {
+        padding: 40px 12px 25px;
+      }
+
+      .search-container {
+        padding: 0 12px;
+      }
+
+      .card {
+        border-radius: 16px;
+      }
+
+      .card-header {
+        padding: 18px 18px 14px;
+      }
+
+      .card-content {
+        padding: 16px 18px 20px;
+      }
+
+      .card-title {
+        font-size: 17px;
+      }
+
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .link-button {
+        padding: 16px 12px;
+        min-height: 100px;
+      }
+
+      .link-icon {
+        font-size: 26px;
+      }
+
+      .link-text {
+        font-size: 12px;
+      }
+
+      .refrendaciones-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .refrendacion-item {
+        min-height: 90px;
+        padding: 14px 10px;
+      }
+
+      .soat-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .soat-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        min-height: auto;
+        padding: 14px;
+      }
+
+      .soat-label {
+        text-align: left;
+        justify-content: flex-start;
+        flex-grow: 1;
+      }
+
+      .servicio-item-simple {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .calc-float-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .calculator {
+        max-width: 300px;
+        padding: 20px;
+      }
+
+      .calc-header h3 {
+        font-size: 18px;
+      }
+
+      .calc-display {
+        font-size: 24px;
+        padding: 14px;
+        min-height: 60px;
+      }
+
+      .calc-buttons {
+        gap: 8px;
+      }
+
+      .calc-btn {
+        padding: 14px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <script>
+    const sesion = localStorage.getItem('sesion_activa');
+    if (!sesion) {
+      window.location.href = 'index.html';
+    } else {
+      const sesionData = JSON.parse(sesion);
+      const tiempoTranscurrido = Date.now() - sesionData.timestamp;
+      const TIEMPO_SESION = 8 * 60 * 60 * 1000;
+
+      if (tiempoTranscurrido >= TIEMPO_SESION) {
+        localStorage.removeItem('sesion_activa');
+        alert('Sesión expirada. Por favor inicia sesión nuevamente.');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+
+  <header>
+    <div class="header-content">
+      <h1>Servitransito J.R</h1>
+      <h2>Panel de Servicios</h2>
+    </div>
+    <div class="search-container">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar servicios, licencias, precios..." autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <div class="container" id="servicesContainer">
+
+    <!-- PÁGINAS DE LA EMPRESA -->
+    <div class="card card-primary" data-search="páginas empresa runt sim simit ministerio transporte">
+      <div class="card-header">
+        <h3 class="card-title">Páginas de la empresa</h3>
+      </div>
+      <div class="card-content">
+        <div class="links-grid">
+          <a href="https://portalpublico.runt.gov.co/#/consulta-vehiculo/consulta/consulta-ciudadana" target="_blank" class="link-button link-runt">
+            <span class="link-icon">📋</span>
+            <span class="link-text">RUNT por placa</span>
+          </a>
+
+          <a href="https://portalpublico.runt.gov.co/#/consulta-ciudadano-documento/consulta/consulta-ciudadano-documento" target="_blank" class="link-button link-runt">
+            <span class="link-icon">📋</span>
+            <span class="link-text">RUNT por cedula</span>
+          </a>
+          
+          <a href="https://web.mintransporte.gov.co/sibga" target="_blank" class="link-button link-runt">
+            <span class="link-icon">📋</span>
+            <span class="link-text">sibga</span>
+          </a>
+
+          <a href="https://defunciones.registraduria.gov.co/" target="_blank" class="link-button link-runt">
+            <span class="link-icon">📋</span>
+            <span class="link-text">personas fallecidas</span>
+          </a>
+
+
+          <a href="https://webfenix.movilidadbogota.gov.co/#/consulta-pagos" target="_blank" class="link-button link-runt">
+            <span class="link-icon">📋</span>
+            <span class="link-text">comparendos bogota</span>
+          </a>
+          <a href="https://impuvehiculo.cundinamarca.gov.co/sivervcundinamarca/redirect/primerapago_procesos.php" target="_blank" class="link-button link-sim">
+            <span class="link-icon">💳</span>
+            <span class="link-text">pagos y procesos fiscales</span>
+          </a>
+          <a href="https://www.fcm.org.co/simit/#/home-public" target="_blank" class="link-button link-simit">
+            <span class="link-icon">📑</span>
+            <span class="link-text">SIMIT</span>
+          </a>
+          <a href="https://www.mitramite.com.co/tarifas-transitos" target="_blank" class="link-button link-simit">
+            <span class="link-icon">📑</span>
+            <span class="link-text">tarifas transito</span>
+          </a>
+          <a href="https://www.movilidadbogota.gov.co/web/consulta_de_comparendos   " target="_blank" class="link-button link-ministerio">
+            <span class="link-icon">🏛️</span>
+            <span class="link-text">consultas comparendos</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LICENCIAS / PASES -->
+    <div class="card" data-search="licencias pases categoría a b c motocicletas automóviles particular público">
+      <div class="card-header">
+        <h3 class="card-title">📜 Licencias / Pases</h3>
+      </div>
+      <div class="card-content">
+        <div class="service-category">
+          <p class="category-title category-a">Categoría A – Motocicletas</p>
+          <div class="servicios-lista">
+            
+            <div class="servicio-item">
+              <span><strong>A2:</strong> Motocicletas de más de 125 c.c.</span>
+              <span class="precio precio-a">$950.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-category">
+          <p class="category-title category-b">Categoría B – Servicio particular</p>
+          <div class="servicios-lista">
+            <div class="servicio-item">
+              <span><strong>B1:</strong> Automóviles, camperos, camionetas y microbuses</span>
+              <span class="precio precio-b">$1.300.000</span>
+            </div>
+            
+           
+          </div>
+        </div>
+
+        <div class="service-category">
+          <p class="category-title category-c">Categoría C – Servicio público</p>
+          <div class="servicios-lista">
+            <div class="servicio-item">
+              <span><strong>C1:</strong> Automóviles, camperos, camionetas y microbuses</span>
+              <span class="precio precio-c">$1.400.000</span>
+            </div>
+            <div class="servicio-item">
+              <span><strong>C2:</strong> Camiones rígidos, busetas y buses</span>
+              <span class="precio precio-c">$0</span>
+            </div>
+            <div class="servicio-item">
+              <span><strong>C3:</strong> Vehículos articulados</span>
+              <span class="precio precio-c">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFRENDACIONES -->
+    <div class="card" data-search="refrendaciones renovación">
+      <div class="card-header">
+        <h3 class="card-title">🔄 Refrendaciones</h3>
+      </div>
+      <div class="card-content">
+        <p class="subtitle">Precios según categoría del cliente</p>
+        <div class="refrendaciones-grid">
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">A1</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">A2</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">B1</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">B2</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">B3</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">C1</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">C2</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+          <div class="refrendacion-item">
+            <span class="refrendacion-code">C3</span>
+            <span class="precio precio-ref">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRASPASOS -->
+    <div class="card" data-search="traspasos transferencia vehículo persona empresa">
+      <div class="card-header">
+        <h3 class="card-title">📋 Traspasos</h3>
+      </div>
+      <div class="card-content">
+        <div class="servicios-lista">
+          <div class="servicio-item-simple">
+            <span class="traspaso-label">👤 Traspaso a persona</span>
+            <span class="precio precio-traspaso">$0</span>
+          </div>
+          <div class="servicio-item-simple">
+            <span class="traspaso-label">🏢 Traspaso a empresa</span>
+            <span class="precio precio-traspaso">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICADOS -->
+    <div class="card" data-search="certificados tradición comparendos">
+      <div class="card-header">
+        <h3 class="card-title">✅ Certificados</h3>
+      </div>
+      <div class="card-content">
+        <div class="servicios-lista">
+          <div class="servicio-item-simple">
+            <span class="certificado-label">📜 Certificado de tradición</span>
+            <span class="precio precio-cert">$0</span>
+          </div>
+          <div class="servicio-item-simple">
+            <span class="certificado-label">📑 Certificado de comparendos</span>
+            <span class="precio precio-cert">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOAT -->
+    <div class="card" data-search="soat seguro motos ciclomotor motocarro">
+      <div class="card-header">
+        <h3 class="card-title">🏍️ SOAT</h3>
+      </div>
+      <div class="card-content">
+        <p class="subtitle"><strong>SOAT Motos 2025</strong></p>
+        <div class="soat-grid">
+          <div class="soat-item">
+            <span class="soat-label">🛵 Ciclomotores</span>
+            <span class="precio precio-soat">$0</span>
+          </div>
+          <div class="soat-item">
+            <span class="soat-label">🏍️ Motos &lt; 100 c.c.</span>
+            <span class="precio precio-soat">$0</span>
+          </div>
+          <div class="soat-item">
+            <span class="soat-label">🏍️ Motos 100 – 200 c.c.</span>
+            <span class="precio precio-soat">$0</span>
+          </div>
+          <div class="soat-item">
+            <span class="soat-label">🏍️ Motos &gt; 200 c.c.</span>
+            <span class="precio precio-soat">$0</span>
+          </div>
+          <div class="soat-item">
+            <span class="soat-label">🚗 Motocarro / Tricimoto / Cuadriciclo</span>
+            <span class="precio precio-soat">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Calculator Button -->
+  <button class="calc-float-btn" id="calcBtn">🧮</button>
+
+  <!-- Calculator Modal -->
+  <div class="calc-modal" id="calcModal">
+    <div class="calculator">
+      <div class="calc-header">
+        <h3>Calculadora</h3>
+        <button class="calc-close" id="calcClose">✕</button>
+      </div>
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-buttons">
+        <button class="calc-btn clear" onclick="clearCalc()">C</button>
+        <button class="calc-btn operator" onclick="appendToCalc('/')">/</button>
+        <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+        <button class="calc-btn operator" onclick="deleteLastCalc()">⌫</button>
+
+        <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+        <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+        <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+        <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+
+        <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+        <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+        <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+        <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+
+        <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+        <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+        <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+        <button class="calc-btn" onclick="appendToCalc('0')">0</button>
+
+        <button class="calc-btn" onclick="inputDecimal()">,</button>
+        <button class="calc-btn equals" onclick="calculateResult()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SEARCH FUNCTIONALITY ====================
+    const searchInput = document.getElementById('searchInput');
+    const servicesContainer = document.getElementById('servicesContainer');
+    const allCards = document.querySelectorAll('.card');
+
+    searchInput.addEventListener('input', function (e) {
+      const searchTerm = e.target.value.toLowerCase().trim();
+      let visibleCards = 0;
+
+      allCards.forEach(card => {
+        const searchData = card.getAttribute('data-search') || '';
+        const cardText = card.textContent.toLowerCase();
+        const combinedText = searchData + ' ' + cardText;
+
+        if (searchTerm === '' || combinedText.includes(searchTerm)) {
+          card.classList.remove('hidden');
+          visibleCards++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      let noResultsMsg = document.getElementById('noResultsMsg');
+      if (visibleCards === 0 && searchTerm !== '') {
+        if (!noResultsMsg) {
+          noResultsMsg = document.createElement('div');
+          noResultsMsg.id = 'noResultsMsg';
+          noResultsMsg.className = 'no-results';
+          noResultsMsg.innerHTML = '<div class="no-results-icon">🔍</div><h3>No se encontraron resultados</h3><p>Intenta con otros términos de búsqueda</p>';
+          servicesContainer.appendChild(noResultsMsg);
+        }
+      } else {
+        if (noResultsMsg) noResultsMsg.remove();
+      }
+    });
+
+    // ==================== CALCULATOR FUNCTIONALITY ====================
+    const calcBtn = document.getElementById('calcBtn');
+    const calcModal = document.getElementById('calcModal');
+    const calcClose = document.getElementById('calcClose');
+    const calcDisplay = document.getElementById('calcDisplay');
+
+    let displayValue = '0';
+    let firstOperand = null;
+    let operator = null;
+    let waitingForSecondOperand = false;
+
+    calcBtn.addEventListener('click', () => calcModal.classList.add('active'));
+    calcClose.addEventListener('click', () => calcModal.classList.remove('active'));
+    calcModal.addEventListener('click', (e) => {
+      if (e.target === calcModal) calcModal.classList.remove('active');
+    });
+
+    function formatNumber(num) {
+      const parts = num.split(',');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return parts.join(',');
+    }
+
+    function updateDisplay() {
+      calcDisplay.textContent = formatNumber(displayValue);
+      calcDisplay.scrollLeft = calcDisplay.scrollWidth;
+    }
+
+    function inputDigit(digit) {
+      if (waitingForSecondOperand) {
+        displayValue = digit;
+        waitingForSecondOperand = false;
+      } else {
+        displayValue = displayValue === '0' ? digit : displayValue + digit;
+      }
+      updateDisplay();
+    }
+
+    function inputDecimal() {
+      if (waitingForSecondOperand) {
+        displayValue = '0,';
+        waitingForSecondOperand = false;
+        updateDisplay();
+        return;
+      }
+
+      if (!displayValue.includes(',')) {
+        displayValue += ',';
+        updateDisplay();
+      }
+    }
+
+    function handleOperator(nextOperator) {
+      const inputValue = parseFloat(displayValue.replace(/\./g, '').replace(',', '.'));
+
+      if (firstOperand === null && !isNaN(inputValue)) {
+        firstOperand = inputValue;
+      } else if (operator) {
+        const result = calculate(firstOperand, inputValue, operator);
+        displayValue = String(result).replace('.', ',');
+        firstOperand = result;
+      }
+
+      waitingForSecondOperand = true;
+      operator = nextOperator;
+      updateDisplay();
+    }
+
+    function calculate(first, second, op) {
+      if (op === '+') return first + second;
+      if (op === '-') return first - second;
+      if (op === '*') return first * second;
+      if (op === '/') return first / second;
+      return second;
+    }
+
+    function appendToCalc(value) {
+      if (['+', '-', '*', '/'].includes(value)) {
+        handleOperator(value);
+      } else if (value === ',') {
+        inputDecimal();
+      } else {
+        inputDigit(value);
+      }
+    }
+
+    function clearCalc() {
+      displayValue = '0';
+      firstOperand = null;
+      operator = null;
+      waitingForSecondOperand = false;
+      updateDisplay();
+    }
+
+    function deleteLastCalc() {
+      if (displayValue.length > 1) {
+        displayValue = displayValue.slice(0, -1);
+      } else {
+        displayValue = '0';
+      }
+      updateDisplay();
+    }
+
+    function calculateResult() {
+      const inputValue = parseFloat(displayValue.replace(/\./g, '').replace(',', '.'));
+
+      if (operator && firstOperand !== null) {
+        const result = calculate(firstOperand, inputValue, operator);
+        displayValue = String(result).replace('.', ',');
+        firstOperand = null;
+        operator = null;
+        waitingForSecondOperand = false;
+        updateDisplay();
+      }
+    }
+
+    updateDisplay();
+
+    document.addEventListener('keydown', (e) => {
+      if (!calcModal.classList.contains('active')) return;
+
+      if (e.key >= '0' && e.key <= '9') inputDigit(e.key);
+      else if (e.key === '.' || e.key === ',') inputDecimal();
+      else if (e.key === '+') handleOperator('+');
+      else if (e.key === '-') handleOperator('-');
+      else if (e.key === '*') handleOperator('*');
+      else if (e.key === '/') { e.preventDefault(); handleOperator('/'); }
+      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculateResult(); }
+      else if (e.key === 'Escape') calcModal.classList.remove('active');
+      else if (e.key === 'Backspace') { e.preventDefault(); deleteLastCalc(); }
+      else if (e.key.toLowerCase() === 'c') clearCalc();
+    });
+  </script>
+
+</body>
+
+</html>

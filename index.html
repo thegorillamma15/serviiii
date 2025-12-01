@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Seguro - Servitransito J.R</title>
+    <link rel="stylesheet" href="loginstyle.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-icon">🔐</div>
+                <h1>Servitransito J.R</h1>
+                <h2>Acceso Seguro</h2>
+            </div>
+
+            <form id="login-form" class="login-form">
+                <div class="input-group">
+                    <div class="input-icon">🔑</div>
+                    <input 
+                        type="password" 
+                        id="pin" 
+                        placeholder="Ingresa tu código de acceso"
+                        autocomplete="off"
+                        required
+                        maxlength="20"
+                    >
+                </div>
+                
+                <div id="error-message" class="error-message hidden"></div>
+                <div id="lockout-message" class="lockout-message hidden"></div>
+
+                <button type="submit" class="login-button" id="loginBtn">
+                    <span>Ingresar al Panel</span>
+                    <span class="button-icon">→</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>🔒 Acceso restringido solo para personal autorizado</p>
+                <p class="attempts-info" id="attemptsInfo"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
